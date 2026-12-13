@@ -10,98 +10,118 @@ import OurStory from "@/components/home/ourstory/OurStory";
 import JournalSection from "@/components/home/journal/JournalSection";
 import KnowUsSection from "@/components/home/know-us/KnowUsSection";
 import NewsletterSection from "@/components/home/newsletter/NewsletterSection";
-import MostLovedSection from "@/components/home/most-loved/MostLovedSection";
+import MostLovedLoader from "@/components/home/most-loved/MostLovedLoader";
 import SeasonalQuoteSection from "@/components/home/seasonal-quote/SeasonalQuoteSection";
 import BenefitsSection from "@/components/home/benefits/BenefitsSection";
 import SectionDivider from "@/components/home/common/SectionDivider/SectionDivider";
 
-import { getDemoProducts } from "@/data/demo-products";
 import { Suspense } from "react";
 
-export default async function HomePage() {
-    const products = await getDemoProducts();
+export default function HomePage() {
+  return (
+    <>
+      {/* Hero Section */}
+      <Suspense
+        fallback={
+          <section className="bt-hero bt-hero-loading">
+            <div className="bt-hero-inner">
+              <div className="bt-hero-visual">
+                <div className="bt-hero-image-placeholder" />
+              </div>
+            </div>
+          </section>
+        }
+      >
+        <HeroSection />
+      </Suspense>
 
-    return (
-        <>
-            {/* Hero Section */}
-            <Suspense
-                fallback={
-                    <section className="bt-hero bt-hero-loading">
-                        <div className="bt-hero-inner">
-                            <div className="bt-hero-visual">
-                                <div className="bt-hero-image-placeholder" />
-                            </div>
-                        </div>
-                    </section>
-                }
-            >
-                <HeroSection />
-            </Suspense>
+      {/* Shop By Category */}
+      <Suspense
+        fallback={
+          <section className="bt-category-section">
+            <div className="bt-category-container">
+              <p>Loading categories...</p>
+            </div>
+          </section>
+        }
+      >
+        <CategorySection />
+      </Suspense>
 
-            {/* Shop By Category */}
-            <CategorySection />
+      <SectionDivider />
 
-            <SectionDivider />
+      {/* New Arrivals */}
+      <NewArrivals />
 
-            {/* New Arrivals */}
-            <NewArrivals />
+      <SectionDivider />
 
-            <SectionDivider />
+      {/* Best Sellers */}
+      <BestSellers />
 
-            {/* Best Sellers */}
-            <BestSellers />
+      <SectionDivider />
 
-            <SectionDivider />
+      {/* Discovery Quiz */}
+      <DiscoveryQuiz />
 
-            {/* Discovery Quiz */}
-            <DiscoveryQuiz />
+      <SectionDivider />
 
-            <SectionDivider />
+      {/* Something For Every Moment */}
+      <SomethingForMoment />
 
-            {/* Something For Every Moment */}
-            <SomethingForMoment />
+      <SectionDivider />
 
-            <SectionDivider />
+      {/* Featured Product */}
+      <FeaturedProduct />
 
-            {/* Featured Product */}
-            <FeaturedProduct />
+      <SectionDivider />
 
-            <SectionDivider />
+      {/* Our Story */}
+      <OurStory />
 
-            {/* Our Story */}
-            <OurStory />
+      <SectionDivider />
 
-            <SectionDivider />
+      {/* Journal */}
+      <JournalSection />
 
-            {/* Journal */}
-            <JournalSection />
+      <SectionDivider />
 
-            <SectionDivider />
+      {/* Know Us */}
+      <KnowUsSection />
 
-            {/* Know Us */}
-            <KnowUsSection />
+      <SectionDivider />
 
-            <SectionDivider />
+      {/* Newsletter */}
+      <NewsletterSection />
 
-            {/* Newsletter */}
-            <NewsletterSection />
+      <SectionDivider />
 
-            <SectionDivider />
+      {/* Most Loved */}
+      <Suspense
+        fallback={
+          <section className="bt-most-loved-section">
+            <div className="bt-most-loved-container">
+              <h2 className="bt-most-loved-heading">
+                Most loved
+              </h2>
+              <p>Loading popular products...</p>
+            </div>
+          </section>
+        }
+      >
+        <MostLovedLoader />
+      </Suspense>
 
-            {/* Most Loved */}
-            <MostLovedSection products={products} />
+      <SectionDivider />
 
-            <SectionDivider />
+      {/* Seasonal Quote */}
+      <SeasonalQuoteSection />
 
-            {/* Seasonal Quote */}
-            <SeasonalQuoteSection />
+      <SectionDivider />
 
-            <SectionDivider />
+      {/* Benefits */}
+      <BenefitsSection />
 
-            {/* Benefits */}
-            <BenefitsSection />
-
-            <SectionDivider />
-        </>
-    );
+      <SectionDivider />
+    </>
+  );
 }
