@@ -192,7 +192,7 @@ export default function StoreFooter() {
       {/* COPYRIGHT */}
       <div className="bt-footer-bottom">
         <p>
-          © {new Date().getFullYear()} BUD &amp; THINGS by Ashi.
+          © 2026 BUD &amp; THINGS by Ashi.
           All rights reserved.
         </p>
       </div>
