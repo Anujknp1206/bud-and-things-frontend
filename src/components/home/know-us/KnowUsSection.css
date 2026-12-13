@@ -1,0 +1,111 @@
+/* Get to Know Us */
+.bt-know-section {
+    width: 100%;
+    padding: 20px 0 36px;
+    background: var(--color-background, #f7efe2);
+}
+.bt-know-container {
+    width: min(1200px, calc(100% - 48px));
+    margin: 0 auto;
+}
+.bt-know-section-heading {
+    position: relative;
+    margin: 0 0 16px;
+    padding-bottom: 12px;
+    color: var(--color-text, #2a080d);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(27px, 3vw, 36px);
+    font-weight: 400;
+}
+.bt-know-section-heading::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 53px;
+    height: 1px;
+    background: var(--color-accent, #d6a34a);
+}
+.bt-know-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.bt-know-card {
+    position: relative;
+    isolation: isolate;
+    min-height: 310px;
+    overflow: hidden;
+    padding: 22px;
+    background: #160507;
+    color: #f8eddd;
+}
+.bt-know-card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    opacity: .5;
+    background-image: radial-gradient(circle, #fff 1px, transparent 1.5px);
+    background-size: 150px 100px;
+}
+.bt-know-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 125px;
+    margin-bottom: 8px;
+}
+.bt-know-logo-image {
+    width: auto;
+    max-width: 220px;
+    height: 95px;
+    object-fit: contain;
+}
+.bt-know-logo-emblem .bt-know-logo-image {
+    max-width: 170px;
+    height: 105px;
+}
+.bt-know-content { position: relative; z-index: 1; }
+.bt-know-eyebrow {
+    display: block;
+    margin-bottom: 10px;
+    color: #e4cba8;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.bt-know-eyebrow::first-letter { color: var(--color-accent, #d6a34a); }
+.bt-know-content h3 {
+    margin: 0 0 5px;
+    color: #fff7e9;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(24px, 2.4vw, 32px);
+    font-weight: 400;
+}
+.bt-know-content p {
+    max-width: 560px;
+    margin: 0 0 12px;
+    color: #eadfd1;
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+.bt-know-content a {
+    color: #fff7e9;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+.bt-know-content a:hover { color: var(--color-accent, #d6a34a); }
+@media (max-width: 650px) {
+    .bt-know-container { width: calc(100% - 30px); }
+    .bt-know-grid { grid-template-columns: 1fr; }
+    .bt-know-card { min-height: 285px; padding: 20px; }
+    .bt-know-section{
+        padding: 10px 0 15px;
+    }
+    .bt-know-section-heading{
+        margin: 0 0 6px;
+    }
+}

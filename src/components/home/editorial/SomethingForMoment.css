@@ -1,0 +1,416 @@
+
+/* =========================================
+   SOMETHING FOR THE MOMENT
+========================================= */
+
+.bt-moment-section {
+    width: 100%;
+    padding: 15px 0 20px;
+    background: var(--color-background, #f7efe2);
+    color: var(--color-text, #2a080d);
+}
+
+.bt-moment-container {
+    width: min(1100px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+/* Heading */
+
+.bt-moment-heading h2 {
+    margin: 0 0 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.375rem, 2vw, 35px);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+/* Occasion filters */
+
+.bt-moment-filters {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    overflow-x: auto;
+    padding: 0 0 12px;
+    scrollbar-width: none;
+}
+
+.bt-moment-filters::-webkit-scrollbar {
+    display: none;
+}
+
+.bt-moment-filter {
+    flex: 0 0 auto;
+    padding: 8px 13px;
+    border: 1px solid #bd9463;
+    border-radius: 30px;
+    background: transparent;
+    color: #552b2b;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.bt-moment-filter:hover,
+.bt-moment-filter.active {
+    background: var(--color-primary, #730f2c);
+    border-color: var(--color-primary, #730f2c);
+    color: #fff8ef;
+}
+
+/* Subheading */
+
+.bt-moment-subheading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 5px 0 13px;
+}
+
+.bt-moment-subheading h3 {
+    margin: 0 0 3px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.bt-moment-subheading p {
+    margin: 0;
+    color: #806b5c;
+    font-size: 0.8125rem;
+}
+
+.bt-moment-view-all {
+    flex: 0 0 auto;
+    color: var(--color-text, #2a080d);
+    font-size: 0.75rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Gift pairs */
+
+.bt-moment-pairs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.bt-moment-pair {
+    position: relative;
+    min-width: 0;
+    min-height: 85px;
+
+    display: flex;
+    align-items: stretch;
+    gap: 11px;
+
+    padding: 7px;
+    background: #fffdf9;
+    border: 1px solid #e6d7c4;
+   border-radius: 10px 3px;
+    box-shadow: 0 2px 7px rgba(48, 18, 20, .04);
+}
+.bt-moment-pair-images {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 4px;
+}
+
+.bt-moment-pair-image {
+    position: relative;
+    width: 63px;
+    height: 73px;
+    overflow: hidden;
+    background: #eadcc8;
+}
+
+.bt-moment-pair-image img {
+    object-fit: cover;
+}
+
+.bt-moment-pair-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.bt-moment-pair-info h4 {
+    margin: 0 0 2px;
+    color: #321b19;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.bt-moment-pair-info p {
+    margin: 0 0 3px;
+    color: #806b5c;
+    font-size: 0.75rem;
+}
+
+.bt-moment-pair-info strong {
+    font-size: 0.875rem;
+}
+
+.bt-moment-add-button {
+    flex: 0 0 auto;
+    align-self: flex-end;
+    margin-left: auto;
+
+    padding: 7px 14px;
+
+    border: 1px solid var(--color-primary, #730f2c);
+    border-radius: 10px 3px;
+
+    background: var(--color-primary, #730f2c);
+    color: white;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: all .2s ease;
+}
+
+.bt-moment-add-button:hover {
+    background: #4f091d;
+}
+
+.bt-moment-add-button.added {
+    background: #f2e6d6;
+    color: #54251f;
+}
+
+.bt-moment-empty {
+    grid-column: 1 / -1;
+    padding: 20px;
+    text-align: center;
+    color: #806b5c;
+    font-size: 0.75rem;
+}
+
+/* =========================================
+   TABLET - 850px
+========================================= */
+
+@media (max-width: 850px) {
+    .bt-moment-pairs {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .bt-moment-pair {
+        min-height: 5.5rem;
+    }
+}
+
+/* =========================================
+   MOBILE - 720px
+========================================= */
+
+@media (max-width: 720px) {
+    .bt-moment-section {
+        padding: 1.25rem 0;
+    }
+
+    .bt-moment-container {
+        width: calc(100% - 2rem);
+    }
+
+    .bt-moment-subheading {
+        display: block;
+        margin-bottom: 1rem;
+    }
+
+    .bt-moment-subheading p {
+        max-width: 100%;
+        line-height: 1.5;
+    }
+
+    .bt-moment-view-all {
+        display: inline-block;
+        margin-top: 0.5rem;
+    }
+
+    .bt-moment-pairs {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .bt-moment-pair {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.625rem;
+
+        min-height: 5.5rem;
+        padding: 0.625rem;
+
+        border-radius: 0.625rem 0.1875rem;
+    }
+
+    .bt-moment-pair-images {
+        gap: 0.25rem;
+    }
+
+    .bt-moment-pair-image {
+        width: 3rem;
+        height: 5rem;
+        flex: 0 0 auto;
+    }
+
+    .bt-moment-pair-info {
+        min-width: 0;
+    }
+
+    .bt-moment-pair-info h4 {
+        font-size: 0.9375rem;
+        line-height: 1.3;
+    }
+
+    .bt-moment-pair-info p {
+        font-size: 0.6875rem;
+        line-height: 1.4;
+
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+    }
+
+    .bt-moment-pair-info strong {
+        font-size: 0.8125rem;
+    }
+
+    .bt-moment-add-button {
+        align-self: center;
+        margin-left: 0;
+        padding: 0.5rem 0.625rem;
+        font-size: 0.6875rem;
+        white-space: nowrap;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE - 480px
+========================================= */
+
+
+/* =========================================
+   MOBILE GIFT PAIR - REFINED CARD
+========================================= */
+
+@media (max-width: 480px) {
+    .bt-moment-pair {
+        display: grid;
+        grid-template-columns: 6.075rem minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        align-items: center;
+        column-gap: 0.75rem;
+        row-gap: 0.5rem;
+
+        min-height: auto;
+        padding: 0.75rem;
+
+        background: #fffdf9;
+        border: 1px solid #e6d7c4;
+        border-radius: 0.75rem 0.25rem;
+
+        box-shadow: 0 3px 10px rgba(48, 18, 20, 0.06);
+    }
+
+    .bt-moment-pair-images {
+        grid-column: 1;
+        grid-row: 1 / 3;
+
+        display: flex;
+        gap: 0.25rem;
+        align-self: stretch;
+    }
+
+    .bt-moment-pair-image {
+        width: 2.125rem;
+        flex: 1 1 0;
+        min-width: 0;
+
+        overflow: hidden;
+        border-radius: 0.25rem;
+    }
+
+    .bt-moment-pair-info {
+        grid-column: 2;
+        grid-row: 1;
+
+        min-width: 0;
+        align-self: end;
+    }
+
+    .bt-moment-pair-info h4 {
+        margin-bottom: 0.2rem;
+        font-size: 0.9375rem;
+        line-height: 1.3;
+    }
+
+    .bt-moment-pair-info p {
+        margin-bottom: 0.25rem;
+        font-size: 0.75rem;
+        line-height: 1.4;
+    }
+
+    .bt-moment-pair-info strong {
+        font-size: 0.875rem;
+    }
+
+    .bt-moment-add-button {
+        grid-column: 2;
+        grid-row: 2;
+
+        justify-self: start;
+        align-self: start;
+
+        margin: 0;
+        padding: 0.3rem 0.375rem;
+        font-size: 0.65rem;
+
+        border-radius: 0.5rem 0.1875rem;
+        line-height: 1.2;
+
+        white-space: nowrap;
+    }
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+    .bt-moment-pair {
+       
+        column-gap: 0.625rem;
+        padding: 0.625rem;
+    }
+
+
+    .bt-moment-pair-info h4 {
+        font-size: 0.875rem;
+    }
+
+    .bt-moment-pair-info p {
+        font-size: 0.6875rem;
+    }
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .bt-moment-filter,
+    .bt-moment-add-button {
+        transition: none;
+    }
+}

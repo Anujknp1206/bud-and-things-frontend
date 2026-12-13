@@ -1,0 +1,88 @@
+/* Newsletter */
+.bt-newsletter-section {
+    width: 100%;
+    padding: 38px 15px 42px;
+    background: var(--color-background, #f7efe2);
+    text-align: center;
+}
+.bt-newsletter-container {
+    width: min(760px, 100%);
+    margin: 0 auto;
+}
+.bt-newsletter-container h2 {
+    margin: 0 0 8px;
+    color: var(--color-text, #2a080d);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 3.5vw, 38px);
+    font-weight: 400;
+    line-height: 1.2;
+}
+.bt-newsletter-container > p {
+    margin: 0 0 18px;
+    color: var(--color-primary, #730f2c);
+    font-size: 15px;
+    line-height: 1.6;
+}
+.bt-newsletter-form {
+    width: min(520px, 100%);
+    margin: 0 auto;
+    text-align: left;
+}
+.bt-newsletter-form label {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--color-text, #2a080d);
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+.bt-newsletter-fields {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+}
+.bt-newsletter-fields input {
+    flex: 1;
+    min-width: 0;
+    height: 49px;
+    padding: 10px 14px;
+    border: 1px solid #bd9463;
+    border-radius: 10px;
+    outline: none;
+    background: #fffdf9;
+    color: var(--color-text, #2a080d);
+    font: inherit;
+    font-size: 15px;
+}
+.bt-newsletter-fields input:focus {
+    border-color: var(--color-primary, #730f2c);
+    box-shadow: 0 0 0 3px rgba(115, 15, 44, .08);
+}
+.bt-newsletter-fields button {
+    flex: 0 0 auto;
+    min-width: 142px;
+    padding: 0 20px;
+    border: 1px solid var(--color-primary, #730f2c);
+    border-radius: 10px 3px;
+    background: var(--color-primary, #730f2c);
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .25s ease;
+}
+.bt-newsletter-fields button:hover { background: #4f091d; }
+.bt-newsletter-message {
+    margin: 10px 0 0;
+    color: #477044;
+    font-size: 0.75rem;
+}
+@media (max-width: 520px) {
+    .bt-newsletter-fields { flex-direction: column; }
+    .bt-newsletter-fields button { min-height: 47px; }
+    .bt-newsletter-section{
+        padding: 15px 15px 10px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .bt-newsletter-fields button { transition: none; }
+}

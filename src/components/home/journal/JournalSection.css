@@ -1,0 +1,130 @@
+/* From the Journal */
+.bt-journal-section {
+    width: 100%;
+    padding: 30px 0 36px;
+    background: var(--color-background, #f7efe2);
+    color: var(--color-text, #2a080d);
+}
+.bt-journal-container {
+    width: min(1200px, calc(100% - 48px));
+    margin: 0 auto;
+}
+.bt-journal-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+.bt-journal-heading {
+    position: relative;
+    margin: 0;
+    padding-bottom: 12px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(27px, 3vw, 36px);
+    font-weight: 400;
+    line-height: 1.2;
+}
+.bt-journal-heading::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 53px;
+    height: 1px;
+    background: var(--color-accent, #d6a34a);
+}
+.bt-journal-all-link {
+    flex: 0 0 auto;
+    color: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.bt-journal-intro {
+    margin: 7px 0 18px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+.bt-journal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+.bt-journal-card { min-width: 0; }
+.bt-journal-image {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.48 / 1;
+    overflow: hidden;
+    background: #e7d1b5;
+}
+.bt-journal-image img {
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+.bt-journal-image:hover img { transform: scale(1.04); }
+.bt-journal-photo-label {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: rgba(255, 253, 249, .94);
+    color: var(--color-primary, #730f2c);
+    font-size: 0.6875rem;
+    font-weight: 600;
+}
+.bt-journal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 12px 0 10px;
+    color: var(--color-primary, #730f2c);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+.bt-journal-meta span:first-child { color: var(--color-accent, #d6a34a); }
+.bt-journal-title {
+    margin: 0 0 8px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(19px, 2vw, 25px);
+    font-weight: 400;
+    line-height: 1.18;
+}
+.bt-journal-title a { color: inherit; text-decoration: none; }
+.bt-journal-title a:hover { color: var(--color-primary, #730f2c); }
+.bt-journal-description {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.65;
+}
+@media (max-width: 800px) {
+    .bt-journal-grid { gap: 16px; }
+}
+@media (max-width: 650px) {
+    .bt-journal-container { width: calc(100% - 30px); }
+    .bt-journal-grid { grid-template-columns: 1fr; gap: 25px; }
+    .bt-journal-image { aspect-ratio: 1.55 / 1; }
+    .bt-journal-description { font-size: 14px; }
+    .bt-journal-section {
+        padding: 10px 0 5px;}
+        .bt-journal-intro{
+            margin: 5px 0 5px;
+        }
+        .bt-journal-grid{
+            gap: 10px;
+        }
+       .bt-journal-heading-row {
+        display: block;
+       }
+}
+@media (prefers-reduced-motion: reduce) {
+    .bt-journal-image img { transition: none; }
+}

@@ -1,26 +1,729 @@
+
 @import "tailwindcss";
 
+/* ========================================
+   GLOBAL THEME
+======================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-primary: #730f2c;
+  --color-secondary: #2a080d;
+  --color-accent: #d6a34a;
+  --color-background: #f7efe2;
+  --color-dark-background: #F1E4D0;
+  --color-surface: #fbe9c2;
+  --color-text: #2a080d;
+  --color-muted: #786b63;
+  --color-border: #e8dfd2;
+
+  --font-body: Inter, Arial, sans-serif;
+  --font-heading: Georgia, serif;
+  --font-size-base: 0.875rem;
+  --line-height-base: 1.55;
+  --heading-weight: 600;
+  --button-radius: 5px;
+  --button-font-weight: 600;
+  --card-radius: 8px;
+  --card-shadow: 0 3px 0.875rem rgba(48, 18, 20, .08);
+
+  /* Shared velvet background */
+  --choc: var(--color-secondary);
+  --ivory: var(--color-background);
+  --velvet: url("/images/velvet.webp");
+
+  /* Shared background animation */
+  --velvet-size: 1024px 768px;
+  --velvet-speed: 70s;
+
+  /* Announcement strip */
+  --announcement-height: 34px;
+  --announcement-speed: 68s;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ========================================
+   GLOBAL RESET
+======================================== */
+
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ========================================
+   SHARED VELVET BACKGROUND
+   Announcement + Header
+======================================== */
+
+.gh-strip,
+.bt-header {
+  background-color: var(--choc);
+  background-image:
+    var(--velvet),
+    linear-gradient(var(--choc), var(--choc));
+
+  background-repeat: repeat, no-repeat;
+  background-size: var(--velvet-size), cover;
+  background-position: 0 0, center;
+
+  animation: silk-drift2 var(--velvet-speed) linear infinite;
+
+  will-change: background-position;
+}
+
+/* ========================================
+   ANNOUNCEMENT MARQUEE
+======================================== */
+
+.gh-strip {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: var(--announcement-height);
+
+  overflow: hidden;
+
+  color: var(--bt-text-alternate, #FFFFFF);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.gh-strip.offers {
+  margin-block: 0;
+}
+
+/* ========================================
+   MARQUEE TRACK
+======================================== */
+
+.gh-strip-track {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  width: max-content;
+
+  animation: announcement-marquee var(--announcement-speed) linear infinite;
+  will-change: transform;
+}
+
+.gh-strip-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 18px;
+    padding-right: 36px;
+    white-space: nowrap;
+}
+
+.gh-strip-item {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+/* ========================================
+   SVG ANNOUNCEMENT ICON
+======================================== */
+
+.gh-strip-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent);
+}
+
+.gh-strip-icon svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+/* ========================================
+   ANNOUNCEMENT TEXT ANIMATION
+======================================== */
+
+@keyframes announcement-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ========================================
+   SHARED VELVET BACKGROUND ANIMATION
+======================================== */
+
+@keyframes silk-drift2 {
+  from {
+    background-position: 0 0, center;
+  }
+
+  to {
+    background-position: 1024px 0, center;
+  }
+}
+
+/* ========================================
+   HOVER EFFECT
+======================================== */
+
+.gh-strip:hover .gh-strip-track {
+  animation-play-state: paused;
+}
+
+/* =========================================
+   BUD & THINGS - MAIN HEADER
+========================================= */
+
+.bt-header {
+  position: relative;
+  z-index: 100;
+  width: 100%;
+  height: 64px;
+
+  color: #f4e4bd;
+
+  border-bottom: 1px solid rgba(214, 163, 74, 0.13);
+}
+
+.bt-header-inner {
+  width: min(1080px, calc(100% - 48px));
+  height: 100%;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+/* =========================================
+   BRAND / LOGO
+========================================= */
+
+.bt-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 10px;
+
+  color: #d9ae55;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.bt-brand-mark {
+  width: 54px;
+  height: 58px;
+  flex: 0 0 auto;
+
+  fill: rgba(115, 15, 44, 0.28);
+  stroke: #d9a33e;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  filter: drop-shadow(0 0 5px rgba(190, 33, 49, 0.4));
+}
+
+.bt-brand-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.bt-brand-name {
+  color: #d8ad56;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.bt-brand-tagline {
+  position: relative;
+  margin-top: 5px;
+
+  color: #d8ad56;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.75rem;
+  font-style: italic;
+  letter-spacing: 0.5px;
+}
+
+.bt-brand-tagline::before,
+.bt-brand-tagline::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 54px;
+  height: 1px;
+  background: rgba(216, 173, 86, 0.8);
+}
+
+.bt-brand-tagline::before {
+  right: calc(100% + 9px);
+}
+
+.bt-brand-tagline::after {
+  left: calc(100% + 9px);
+}
+
+.bt-brand-image {
+  display: block;
+  width: auto;
+  max-width: 270px;
+  height: 54px;
+  object-fit: contain;
+}
+
+/* =========================================
+   DESKTOP NAVIGATION
+========================================= */
+
+.bt-main-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 27px;
+  height: 100%;
+}
+
+.bt-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+
+  color: var(--color-surface);
+  font-family: var(--font-body, Arial, sans-serif);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: color 180ms ease;
+}
+
+.bt-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 13px;
+
+  width: 0;
+  height: 1px;
+  background: #d8ad56;
+
+  transition: width 180ms ease;
+}
+
+.bt-nav-link:hover {
+  color: #e2b75e;
+}
+
+.bt-nav-link:hover::after {
+  width: 100%;
+}
+
+/* =========================================
+   RIGHT SIDE ACTION ICONS
+========================================= */
+
+.bt-header-actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 22px;
+}
+
+.bt-header-action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 19px;
+  height: 28px;
+
+  color: #f3e4c6;
+  text-decoration: none;
+
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.bt-header-action svg {
+  width: 17px;
+  height: 17px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bt-header-action:hover {
+  color: #d9ad53;
+  transform: translateY(-1px);
+}
+
+.bt-header-count {
+  position: absolute;
+  top: -4px;
+  right: -10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+
+  border-radius: 50%;
+  background: #d9a944;
+  color: #28070d;
+
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* =========================================
+   MOBILE MENU
+========================================= */
+
+.bt-mobile-menu {
+  display: none;
+  position: relative;
+  justify-self: end;
+}
+
+.bt-mobile-menu summary {
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+
+  cursor: pointer;
+  list-style: none;
+}
+
+.bt-mobile-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.bt-mobile-menu summary span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: #e5c17d;
+}
+
+.bt-mobile-nav {
+  position: absolute;
+  top: calc(100% + 17px);
+  right: -12px;
+
+  display: flex;
+  flex-direction: column;
+  min-width: 210px;
+  padding: 12px;
+
+  background: #190509;
+  border: 1px solid rgba(216, 173, 86, 0.25);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.bt-mobile-nav a {
+  padding: 12px 10px;
+  color: #f1dfb9;
+  font-size: 0.875rem;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(216, 173, 86, 0.1);
+}
+
+.bt-mobile-nav a:last-child {
+  border-bottom: 0;
+}
+
+.bt-mobile-nav a:hover {
+  color: #d9ad53;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .bt-header-inner {
+    width: calc(100% - 32px);
+    grid-template-columns: 1fr auto auto;
+    gap: 24px;
+  }
+
+  .bt-main-nav {
+    gap: 17px;
+  }
+
+  .bt-nav-link {
+    font-size: 0.8125rem;
+  }
+
+  .bt-header-actions {
+    gap: 16px;
+  }
+
+  .bt-brand-name {
+    font-size: 20px;
+  }
+
+  .bt-brand-mark {
+    width: 44px;
+  }
+}
+
+@media (max-width: 680px) {
+  .bt-header {
+    height: 62px;
+  }
+
+  .bt-header-inner {
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+
+  .bt-main-nav {
+    display: none;
+  }
+
+  .bt-header-actions {
+    display: none;
+  }
+
+  .bt-mobile-menu {
+    display: block;
+  }
+
+  .bt-brand-mark {
+    width: 43px;
+    height: 48px;
+  }
+
+  .bt-brand-name {
+    font-size: 19px;
+    letter-spacing: 1.4px;
+  }
+
+  .bt-brand-tagline {
+    font-size: 10px;
+  }
+
+  .bt-brand-image {
+    max-width: 230px;
+    height: 48px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .gh-strip,
+  .bt-header,
+  .gh-strip-track {
+    animation: none !important;
+  }
+
+  .bt-header-action,
+  .bt-nav-link,
+  .bt-nav-link::after {
+    transition: none;
+  }
+}
+
+/* =========================================
+   BUD & THINGS - GLOBAL IMAGE SHINE
+========================================= */
+
+/* Common shine animation */
+@keyframes bt-global-image-shine {
+    0% {
+        left: -120%;
+    }
+
+    45%,
+    100% {
+        left: 150%;
+    }
+}
+
+/* Apply shine to selected image containers */
+.bt-shine {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Shine layer */
+.bt-shine::after {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 65%;
+    height: 100%;
+
+    z-index: 2;
+    pointer-events: none;
+
+    background: linear-gradient(
+        110deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.04) 25%,
+        rgba(255, 255, 255, 0.42) 50%,
+        rgba(255, 255, 255, 0.08) 75%,
+        transparent 100%
+    );
+
+    transform: skewX(-20deg);
+
+    animation: bt-global-image-shine 4.5s ease-in-out infinite;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .bt-shine::after {
+        animation: none;
+        display: none;
+    }
+}
+
+/* =========================================
+   HERO CAROUSEL - SMOOTH IMAGE TRANSITION
+========================================= */
+
+.bt-hero-image-card {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Common image styling */
+.bt-hero-product-image {
+    object-fit: cover;
+    will-change: opacity, transform;
+}
+
+/* Previous image */
+.bt-hero-image-previous {
+    z-index: 1;
+    opacity: 1;
+}
+
+/* Current image */
+.bt-hero-image-current {
+    z-index: 2;
+    opacity: 1;
+    transform: scale(1);
+    transition:
+        opacity 900ms ease-in-out,
+        transform 1200ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+/* Crossfade when switching */
+.bt-hero-image-current.is-transitioning {
+    opacity: 0;
+    transform: scale(1.035);
+    animation: bt-hero-image-reveal 900ms ease-in-out forwards;
+}
+
+@keyframes bt-hero-image-reveal {
+    from {
+        opacity: 0;
+        transform: scale(1.035);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* =========================================
+   HERO CAROUSEL - DOT TRANSITION
+========================================= */
+
+.bt-hero-dot {
+    transition:
+        width 350ms ease,
+        background-color 350ms ease,
+        opacity 350ms ease,
+        transform 350ms ease;
+}
+
+.bt-hero-dot.active {
+    transform: scale(1.05);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .bt-hero-image-current,
+    .bt-hero-dot {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .bt-hero-image-current.is-transitioning {
+        opacity: 1;
+        transform: none;
+    }
 }

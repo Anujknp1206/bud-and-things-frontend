@@ -1,0 +1,91 @@
+/* Seasonal Quote */
+.bt-seasonal-section {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 205px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 32px 20px;
+    border-bottom: 1px solid #e3d2b8;
+    background: var(--color-background, #f7efe2);
+    color: var(--color-text, #2a080d);
+}
+.bt-seasonal-content {
+    position: relative;
+    z-index: 1;
+    width: min(650px, 100%);
+    text-align: center;
+}
+.bt-seasonal-eyebrow {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: var(--color-primary, #730f2c);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.bt-seasonal-eyebrow::first-letter { color: var(--color-accent, #d6a34a); }
+.bt-seasonal-content h2 {
+    margin: 0 auto 18px;
+    color: var(--color-text, #2a080d);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(25px, 3vw, 34px);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.35;
+}
+.bt-seasonal-icon {
+    width: 45px;
+    height: 45px;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid var(--color-accent, #d6a34a);
+    border-radius: 50%;
+    color: var(--color-primary, #730f2c);
+    font-size: 25px;
+    text-decoration: none;
+    transition: background .25s ease, color .25s ease, transform .25s ease;
+}
+.bt-seasonal-icon:hover {
+    transform: rotate(45deg);
+    background: var(--color-primary, #730f2c);
+    color: #fff;
+}
+.bt-seasonal-decoration {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+.bt-seasonal-star {
+    position: absolute;
+    color: #fff;
+    opacity: .7;
+    animation: bt-seasonal-twinkle 3s ease-in-out infinite alternate;
+}
+.bt-seasonal-star-one { top: 22%; left: 18%; font-size: 18px; }
+.bt-seasonal-star-two { top: 35%; right: 18%; font-size: 15px; animation-delay: .8s; }
+.bt-seasonal-star-three { bottom: 18%; left: 35%; font-size: 12px; animation-delay: 1.3s; }
+.bt-seasonal-star-four { bottom: 20%; right: 30%; font-size: 18px; animation-delay: 1.8s; }
+@keyframes bt-seasonal-twinkle {
+    from { opacity: .2; transform: scale(.8); }
+    to { opacity: .85; transform: scale(1.15); }
+}
+@media (max-width: 600px) {
+    .bt-seasonal-section { min-height: 185px; 
+    padding: 5px 5px;}
+    .bt-seasonal-content h2 { font-size: 25px; }
+        .bt-seasonal-content h2 {
+        font-size: 18px;
+    }.bt-seasonal-eyebrow {
+    margin-bottom: 5px;}
+    .bt-seasonal-content h2{
+        margin: 0 auto 5px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .bt-seasonal-star { animation: none; }
+    .bt-seasonal-icon { transition: none; }
+}

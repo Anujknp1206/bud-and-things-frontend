@@ -1,0 +1,790 @@
+/* =========================================
+   BUD & THINGS - PRODUCT SECTIONS
+========================================= */
+
+.bt-product-section {
+    width: 100%;
+    padding: 1.5rem 0 1.25rem;
+    background: var(--color-background, #f7efe2);
+    color: var(--color-text, #2a080d);
+}
+
+.bt-product-section-container {
+    width: min(70rem, calc(100% - 3rem));
+    margin: 0 auto;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.bt-product-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.9375rem;
+    margin-bottom: 0.625rem;
+}
+
+.bt-product-section-heading h2 {
+    margin: 0;
+    color: #200b0e;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+    font-weight: 500;
+    line-height: 1.15;
+}
+
+.bt-product-eyebrow {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: #8f1834;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.0875rem;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.bt-product-view-all {
+    color: #2a080d;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.1875rem;
+    white-space: nowrap;
+}
+
+/* =========================================
+   PRODUCT CAROUSEL WRAPPER
+========================================= */
+
+.bt-product-carousel {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+/* =========================================
+   FILTER CHIPS
+========================================= */
+
+.bt-product-filters {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    width: 100%;
+    margin-bottom: 0.75rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.bt-product-filters::-webkit-scrollbar {
+    display: none;
+}
+
+.bt-product-filter {
+    flex: 0 0 auto;
+    min-height: 1.75rem;
+    padding: 0.5rem 0.8125rem;
+    border: 1px solid #c99c67;
+    border-radius: 30px;
+    background: transparent;
+    color: #49302d;
+    font-family: var(--font-body, Arial, sans-serif);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease;
+}
+
+.bt-product-filter:hover,
+.bt-product-filter.active {
+    border-color: #941638;
+    background: #941638;
+    color: #fffdf9;
+}
+
+/* =========================================
+   HORIZONTAL PRODUCT SCROLL
+========================================= */
+
+.bt-product-scroll {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    /* Makes cqw in the track use this viewport's width. */
+    container-type: inline-size;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    cursor: grab;
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
+}
+
+.bt-product-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.bt-product-scroll.is-dragging {
+    cursor: grabbing;
+    scroll-behavior: auto;
+    user-select: none;
+}
+
+.bt-product-scroll.is-dragging * {
+    user-select: none;
+}
+
+/* =========================================
+   PRODUCT TRACK
+   ONE ROW ONLY — NO WRAPPING
+
+   Large desktop: 4 visible cards
+   Small laptop:  3 visible cards
+   Tablet:        2 visible cards
+   Mobile:        1 visible card
+========================================= */
+
+.bt-product-track {
+    --product-gap: 1rem;
+    --visible-cards: 4;
+
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-rows: 1fr;
+    grid-auto-columns:
+        calc((100cqw - (var(--visible-cards) - 1) * var(--product-gap))
+        / var(--visible-cards));
+
+    gap: var(--product-gap);
+    width: max-content;
+    min-width: 100%;
+    padding: 0 0 0.3125rem;
+}
+
+/* =========================================
+   PRODUCT CARD
+========================================= */
+
+.bt-product-card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #dfc6a7;
+    border-radius: 1.125rem 0.3125rem 1.125rem 0.3125rem;
+    background: #fffdf9;
+    color: #2a080d;
+    box-shadow: 0 3px 12px rgba(42, 8, 13, 0.07);
+    transition:
+        transform 250ms ease,
+        box-shadow 250ms ease;
+}
+
+.bt-product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(42, 8, 13, 0.12);
+}
+
+/* =========================================
+   PRODUCT IMAGE
+========================================= */
+
+.bt-product-image-link {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+}
+
+.bt-product-image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #ead8bd;
+}
+
+.bt-product-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 450ms ease;
+}
+
+.bt-product-card:hover .bt-product-image {
+    transform: scale(1.045);
+}
+
+/* =========================================
+   IMAGE PLACEHOLDER
+========================================= */
+
+.bt-product-image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(214, 163, 74, 0.2),
+            transparent 55%
+        ),
+        #ead8bd;
+    color: #730f2c;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 1.125rem;
+    font-style: italic;
+}
+
+/* =========================================
+   PRODUCT DETAILS
+========================================= */
+
+.bt-product-details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    padding: 0.875rem 1rem 0.8125rem;
+}
+
+/* =========================================
+   PRODUCT CATEGORY
+========================================= */
+
+.bt-product-category {
+    display: flex;
+    align-items: center;
+    gap: 0.4375rem;
+    margin-bottom: 0.625rem;
+    color: #941638;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.075rem;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.bt-product-category-dot {
+    flex: 0 0 auto;
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: 50%;
+    background: #d6a34a;
+}
+
+/* =========================================
+   PRODUCT NAME
+========================================= */
+
+.bt-product-name {
+    display: -webkit-box;
+    min-height: 2rem;
+    overflow: hidden;
+    color: #2a080d;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.25;
+    text-decoration: none;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.bt-product-name:hover {
+    color: #941638;
+}
+
+/* =========================================
+   PRODUCT COLOUR SWATCH
+========================================= */
+
+.bt-product-swatches {
+    display: flex;
+    align-items: center;
+    gap: 0.4375rem;
+    min-height: 1.5rem;
+    margin-top: 0.4375rem;
+}
+
+.bt-product-swatch {
+    display: block;
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 1px solid #c99c67;
+    border-radius: 50%;
+}
+
+/* =========================================
+   PRODUCT PRICE AND ACTIONS
+========================================= */
+
+.bt-product-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.625rem;
+    margin-top: auto;
+    padding-top: 0.9375rem;
+}
+
+.bt-product-price {
+    color: #2a080d;
+    font-size: 1rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.bt-product-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* =========================================
+   WISHLIST BUTTON
+========================================= */
+
+.bt-product-wishlist {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.125rem;
+    height: 2.5rem;
+    padding: 0.3125rem;
+    border: none;
+    background: transparent;
+    color: #2a080d;
+    cursor: pointer;
+    transition:
+        color 180ms ease,
+        transform 180ms ease;
+}
+
+.bt-product-wishlist svg {
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+}
+
+.bt-product-wishlist:hover {
+    color: #941638;
+    transform: scale(1.1);
+}
+
+.bt-product-wishlist.is-active {
+    color: #941638;
+}
+
+/* =========================================
+   ADD BUTTON
+========================================= */
+
+.bt-product-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3.75rem;
+    min-height: 2.625rem;
+    padding: 0.5rem 0.9375rem;
+    border: 1px solid #941638;
+    border-radius: 0.625rem 0.1875rem 0.625rem 0.1875rem;
+    background: transparent;
+    color: #941638;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background 180ms ease,
+        color 180ms ease;
+}
+
+.bt-product-add:hover,
+.bt-product-add.is-added {
+    background: #941638;
+    color: #fffdf9;
+}
+
+/* =========================================
+   EMPTY PRODUCT STATE
+========================================= */
+
+.bt-product-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 7.5rem;
+    color: #786b63;
+    font-size: 0.8125rem;
+    text-align: center;
+}
+
+/* =========================================
+   PRODUCT NAVIGATION ARROWS
+========================================= */
+
+.bt-product-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid #dfc6a7;
+    border-radius: 50%;
+    background: #fffdf9;
+    color: #730f2c;
+    box-shadow: 0 3px 12px rgba(42, 8, 13, 0.14);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition:
+        background 180ms ease,
+        color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.bt-product-arrow svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bt-product-arrow:hover {
+    background: #941638;
+    color: #fffdf9;
+    box-shadow: 0 5px 14px rgba(42, 8, 13, 0.2);
+}
+
+.bt-product-arrow-left {
+    left: -1.25rem;
+}
+
+.bt-product-arrow-right {
+    right: -1.25rem;
+}
+
+/* =========================================
+   HEADING - STACKED FILTER LAYOUT
+   BEST SELLERS
+========================================= */
+
+.bt-product-section-heading--stacked {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.bt-product-heading-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.bt-product-heading-main {
+    flex: 0 0 auto;
+    min-width: 0;
+}
+
+.bt-product-heading-top .bt-product-heading-main h2 {
+    margin-bottom: 0;
+}
+
+.bt-product-section-heading--stacked .bt-product-filters {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+}
+
+/* =========================================
+   HEADING - HORIZONTAL FILTER LAYOUT
+   NEW ARRIVALS
+========================================= */
+
+.bt-product-section-heading--filters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.bt-product-heading-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 1;
+    min-width: 0;
+}
+
+.bt-product-heading-controls .bt-product-filters {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+}
+
+/* =========================================
+   RESPONSIVE PRODUCT CARD COUNTS
+========================================= */
+
+/* LARGE DESKTOP: 4 VISIBLE CARDS */
+@media (min-width: 1200px) {
+    .bt-product-track {
+        --visible-cards: 4;
+        --product-gap: 1rem;
+    }
+}
+
+/* SMALL LAPTOP: 3 VISIBLE CARDS */
+@media (min-width: 900px) and (max-width: 1199px) {
+    .bt-product-track {
+        --visible-cards: 3;
+        --product-gap: 0.875rem;
+    }
+}
+
+/* TABLET: 2 VISIBLE CARDS */
+@media (min-width: 600px) and (max-width: 899px) {
+    .bt-product-track {
+        --visible-cards: 2;
+        --product-gap: 0.875rem;
+    }
+}
+
+/* MOBILE: 1 VISIBLE CARD */
+@media (max-width: 599px) {
+    .bt-product-track {
+        --visible-cards: 1;
+        --product-gap: 0.75rem;
+    }
+
+    .bt-product-section {
+        padding: 1.25rem 0 1.125rem;
+    }
+
+    .bt-product-section-container {
+        width: calc(100% - 2rem);
+    }
+
+    .bt-product-section-heading h2 {
+        font-size: clamp(1.375rem, 5vw, 1.625rem);
+    }
+
+    .bt-product-filter {
+        padding: 0.4375rem 0.625rem;
+        font-size: 0.8125rem;
+    }
+
+    .bt-product-details {
+        padding: 0.6875rem 0.75rem 0.75rem;
+    }
+
+    .bt-product-category {
+        font-size: 0.5625rem;
+        margin-bottom: 0.4375rem;
+    }
+
+    .bt-product-name {
+        font-size: 1.125rem;
+        min-height: 1.5625rem;
+    }
+
+    .bt-product-price {
+        font-size: 0.875rem;
+    }
+
+    .bt-product-actions {
+        gap: 0.375rem;
+    }
+
+    .bt-product-add {
+        min-width: 3rem;
+        min-height: 2.25rem;
+        padding: 0.375rem 0.625rem;
+        font-size: 0.75rem;
+        border-radius: 0.4375rem;
+    }
+
+    .bt-product-wishlist {
+        width: 1.875rem;
+        height: 2.25rem;
+    }
+
+    .bt-product-wishlist svg {
+        width: 1.125rem;
+        height: 1.125rem;
+    }
+
+    .bt-product-arrow {
+        width: 2.125rem;
+        height: 2.125rem;
+    }
+
+    .bt-product-arrow-left {
+        left: 0.375rem;
+    }
+
+    .bt-product-arrow-right {
+        right: 0.375rem;
+    }
+}
+
+/* =========================================
+   PRODUCT HEADING RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+    .bt-product-section-heading--filters {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .bt-product-heading-controls {
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .bt-product-heading-controls .bt-product-filters {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+    .bt-product-section-heading {
+        align-items: flex-start;
+    }
+
+    .bt-product-heading-top {
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .bt-product-section-heading--stacked {
+        gap: 0.625rem;
+    }
+
+    .bt-product-section-heading--stacked .bt-product-filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .bt-product-section-heading--stacked .bt-product-filters::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/* =========================================
+   BEST SELLERS - ANIMATED GOLDEN BORDER
+========================================= */
+
+@property --gl {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes gh-gl {
+    to {
+        --gl: 360deg;
+    }
+}
+
+.bt-best-sellers-track .bt-product-card {
+    position: relative;
+    isolation: isolate;
+}
+
+.bt-best-sellers-track .bt-product-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 3px;
+    pointer-events: none;
+    z-index: 4;
+    filter: drop-shadow(0 0 4px rgba(214, 163, 74, .7));
+
+    background: conic-gradient(
+        from var(--gl),
+        transparent 0 70%,
+        #D6A34A 88%,
+        #fff3cf 95%,
+        transparent 100%
+    );
+
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+
+    -webkit-mask-composite: xor;
+
+    mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+
+    animation: gh-gl 4.5s linear infinite;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .bt-product-card,
+    .bt-product-image,
+    .bt-product-arrow,
+    .bt-product-filter,
+    .bt-product-add,
+    .bt-product-wishlist {
+        transition: none;
+    }
+
+    .bt-best-sellers-track .bt-product-card::before {
+        animation: none;
+    }
+
+    .bt-product-scroll {
+        scroll-behavior: auto;
+    }
+}

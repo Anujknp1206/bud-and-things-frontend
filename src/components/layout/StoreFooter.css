@@ -1,0 +1,324 @@
+
+/* =========================================
+   BUD & THINGS - GLOBAL FOOTER
+========================================= */
+
+.bt-footer {
+    --footer-bg: #160407;
+    --footer-text: #ead9bb;
+    --footer-gold: #d6a34a;
+
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+
+    /* Same animated velvet background as header */
+    background-color: var(--choc);
+    background-image:
+        var(--velvet),
+        linear-gradient(var(--choc), var(--choc));
+
+    background-repeat: repeat, no-repeat;
+    background-size: var(--velvet-size), cover;
+    background-position: 0 0, center;
+
+    animation: silk-drift2 var(--velvet-speed) linear infinite;
+    will-change: background-position;
+
+    border-top: 3px solid rgba(214, 163, 74, .55);
+
+    color: var(--footer-text);
+}
+
+/* Subtle background waves */
+
+.bt-footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .18;
+
+    background:
+        radial-gradient(
+            ellipse at 25% 120%,
+            transparent 40%,
+            rgba(115, 15, 44, .45) 41%,
+            transparent 49%
+        ),
+        radial-gradient(
+            ellipse at 75% 120%,
+            transparent 42%,
+            rgba(115, 15, 44, .4) 43%,
+            transparent 51%
+        );
+}
+
+.bt-footer-main,
+.bt-footer-trust,
+.bt-footer-payments {
+    position: relative;
+    z-index: 1;
+    width: min(1240px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+/* Main columns */
+
+.bt-footer-main {
+    display: grid;
+    grid-template-columns: 1.35fr repeat(4, 1fr);
+    gap: 45px;
+    padding: 32px 0;
+}
+
+.bt-footer-brand {
+    min-width: 0;
+}
+
+.bt-footer-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 220px;
+    max-width: 100%;
+}
+
+.bt-footer-logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.bt-footer-brand > p {
+    max-width: 260px;
+    margin: 14px 0 20px;
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+/* Social links */
+
+.bt-footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.bt-footer-socials a {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid var(--footer-gold);
+    border-radius: 50%;
+    color: var(--footer-text);
+    transition:
+        background .25s ease,
+        color .25s ease,
+        transform .25s ease;
+}
+
+.bt-footer-socials a:hover {
+    transform: translateY(-3px);
+    background: var(--footer-gold);
+    color: var(--footer-bg);
+}
+
+.bt-footer-socials svg {
+    width: 19px;
+    height: 19px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Navigation */
+
+.bt-footer-column h3 {
+    margin: 3px 0 16px;
+    color: var(--footer-gold);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+
+.bt-footer-column ul {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.bt-footer-column a {
+    color: var(--footer-text);
+    font-size: 15px;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: color .2s ease;
+}
+
+.bt-footer-column a:hover {
+    color: var(--footer-gold);
+}
+
+/* Trust messages */
+
+.bt-footer-trust {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: 20px;
+    padding: 22px 0;
+    border-top: 1px solid rgba(214, 163, 74, .35);
+    border-bottom: 1px solid rgba(234, 217, 187, .8);
+}
+
+.bt-footer-trust-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+}
+
+.bt-footer-trust-item > span {
+    color: var(--footer-gold);
+    font-size: 1.375rem;
+}
+
+.bt-footer-trust-item p {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* Payment methods */
+
+.bt-footer-payments {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 20px 0;
+}
+
+.bt-footer-payment {
+    display: inline-flex;
+    min-width: 38px;
+    min-height: 25px;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 7px;
+    border-radius: 3px;
+    background: #fff;
+    color: #222;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+/* Copyright */
+
+.bt-footer-bottom {
+    position: relative;
+    z-index: 1;
+    padding: 17px 15px;
+    background: rgba(0, 0, 0, .25);
+    text-align: center;
+}
+
+.bt-footer-bottom p {
+    margin: 0;
+    color: var(--footer-text);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+    .bt-footer-main {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 30px;
+    }
+
+    .bt-footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .bt-footer-brand > p {
+        max-width: none;
+    }
+}
+
+@media (max-width: 650px) {
+    .bt-footer-main,
+    .bt-footer-trust,
+    .bt-footer-payments {
+        width: calc(100% - 30px);
+    }
+
+    .bt-footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px 20px;
+        padding: 15px 0;
+    }
+
+    .bt-footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .bt-footer-logo {
+        width: 190px;
+        display: inline;
+    }
+
+    .bt-footer-column h3 {
+        margin-bottom: 12px;
+    }
+
+    .bt-footer-column a {
+        font-size: 0.8125rem;
+    }
+
+    .bt-footer-trust {
+        grid-template-columns: 1fr;
+        justify-items: start;
+        gap: 5px;
+        padding: 20px 0;
+    }
+
+    .bt-footer-trust-item {
+        justify-content: flex-start;
+    }
+
+    .bt-footer-trust-item p {
+        font-size: 0.8125rem;
+    }
+
+    .bt-footer-payments {
+        padding: 17px 0;
+    }
+
+    .bt-footer-bottom p {
+        font-size: 0.6875rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bt-footer {
+        animation: none;
+    }
+
+    .bt-footer-socials a,
+    .bt-footer-column a {
+        transition: none;
+    }
+}

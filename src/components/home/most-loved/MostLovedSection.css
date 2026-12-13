@@ -1,0 +1,268 @@
+
+/* =========================================
+   MOST LOVED SECTION
+========================================= */
+
+.bt-most-loved-section {
+    width: 100%;
+    padding: 1.5625rem 0 2.1875rem;
+    background: var(--color-background, #f7efe2);
+    color: var(--color-text, #2a080d);
+}
+
+.bt-most-loved-container {
+    width: min(68.75rem, calc(100% - 3rem));
+    margin: 0 auto;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.bt-most-loved-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-bottom: 1.125rem;
+}
+
+.bt-most-loved-heading {
+    position: relative;
+    margin: 0;
+    padding-bottom: 0.75rem;
+
+    font-family: var(--font-heading, Georgia, "Times New Roman", serif);
+    font-size: clamp(1.6875rem, 3vw, 2.25rem);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.bt-most-loved-heading::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 3.3125rem;
+    height: 1px;
+
+    background: var(--color-accent, #d6a34a);
+}
+
+.bt-most-loved-all-link {
+    flex: 0 0 auto;
+
+    color: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+}
+
+/* =========================================
+   HORIZONTAL PRODUCT SCROLL
+========================================= */
+
+.bt-most-loved-grid {
+    width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    container-type: inline-size;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+
+    cursor: grab;
+    touch-action: pan-x pan-y;
+    -webkit-overflow-scrolling: touch;
+}
+
+.bt-most-loved-grid::-webkit-scrollbar {
+    display: none;
+}
+
+.bt-most-loved-grid.is-dragging {
+    cursor: grabbing;
+    scroll-behavior: auto;
+    user-select: none;
+}
+
+.bt-most-loved-grid.is-dragging * {
+    user-select: none;
+}
+
+/* =========================================
+   PRODUCT TRACK
+   LARGE DESKTOP: 4 CARDS
+========================================= */
+
+.bt-most-loved-track {
+    --most-loved-gap: 1.375rem;
+    --most-loved-visible: 4;
+
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns:
+        calc(
+            (100cqw - (var(--most-loved-visible) - 1) * var(--most-loved-gap))
+            / var(--most-loved-visible)
+        );
+
+    gap: var(--most-loved-gap);
+
+    width: max-content;
+    min-width: 100%;
+
+    padding: 0 0 0.3125rem;
+}
+
+/* =========================================
+   PRODUCT CARD
+========================================= */
+
+.bt-most-loved-track .bt-product-card {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.bt-most-loved-empty {
+    width: 100%;
+    min-height: 7.5rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--color-muted, #786b63);
+    font-size: 0.8125rem;
+    text-align: center;
+}
+
+/* =========================================
+   RESPONSIVE CARD COUNTS
+========================================= */
+
+/* LARGE DESKTOP: 4 VISIBLE */
+
+@media (min-width: 1200px) {
+    .bt-most-loved-track {
+        --most-loved-visible: 4;
+        --most-loved-gap: 1.375rem;
+    }
+}
+
+/* SMALL LAPTOP: 3 VISIBLE */
+
+@media (min-width: 900px) and (max-width: 1199px) {
+    .bt-most-loved-track {
+        --most-loved-visible: 3;
+        --most-loved-gap: 1rem;
+    }
+}
+
+/* TABLET: 2 VISIBLE */
+
+@media (min-width: 600px) and (max-width: 899px) {
+    .bt-most-loved-track {
+        --most-loved-visible: 2;
+        --most-loved-gap: 0.875rem;
+    }
+}
+
+/* MOBILE: 1 VISIBLE */
+
+@media (max-width: 599px) {
+    .bt-most-loved-section {
+        padding: 0.75rem 0 1.25rem;
+    }
+
+    .bt-most-loved-container {
+        width: calc(100% - 1.875rem);
+    }
+
+    .bt-most-loved-heading-row {
+        gap: 0.625rem;
+        margin-bottom: 0.875rem;
+    }
+
+    .bt-most-loved-heading {
+        font-size: clamp(1.5rem, 6vw, 1.75rem);
+    }
+
+    .bt-most-loved-all-link {
+        font-size: 0.75rem;
+    }
+
+    .bt-most-loved-track {
+        --most-loved-visible: 1;
+        --most-loved-gap: 0.75rem;
+    }
+}
+
+/* =========================================
+   ANIMATED GOLDEN PRODUCT BORDER
+========================================= */
+
+.bt-most-loved-track .bt-product-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+
+    border-radius: inherit;
+    padding: 3px;
+
+    pointer-events: none;
+    z-index: 4;
+
+    filter: drop-shadow(0 0 4px rgba(214, 163, 74, 0.7));
+
+    background: conic-gradient(
+        from var(--gl, 0deg),
+        transparent 0 70%,
+        #D6A34A 88%,
+        #fff3cf 95%,
+        transparent 100%
+    );
+
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+
+    -webkit-mask-composite: xor;
+
+    mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+
+    animation: gh-gl 4.5s linear infinite;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .bt-most-loved-grid {
+        scroll-behavior: auto;
+    }
+
+    .bt-most-loved-track .bt-product-card::before {
+        animation: none;
+    }
+}

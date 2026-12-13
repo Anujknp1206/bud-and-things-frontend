@@ -1,0 +1,241 @@
+
+/* =========================================
+   FEATURED PRODUCT
+========================================= */
+
+.bt-featured-section {
+    width: 100%;
+    padding: 15px 0;
+    background: var(--color-dark-background, #f7efe2);
+    color: var(--color-text, #2a080d);
+}
+
+.bt-featured-container {
+    width: min(1200px, calc(100% - 48px));
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 75px;
+}
+
+/* Image */
+
+.bt-featured-visual {
+    min-width: 0;
+}
+
+.bt-featured-image {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 440px;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    overflow: hidden;
+    background: #ead9c3;
+}
+
+.bt-featured-image img {
+    object-fit: cover;
+    transition: transform .7s ease;
+}
+
+.bt-featured-image:hover img {
+    transform: scale(1.04);
+}
+
+/* Content */
+
+.bt-featured-content {
+    max-width: 470px;
+}
+
+.bt-featured-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 12px;
+
+    color: var(--color-primary, #730f2c);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.bt-featured-eyebrow span {
+    color: #d6a34a;
+}
+
+.bt-featured-content h2 {
+    margin: 0 0 10px;
+    color: var(--color-text, #2a080d);
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 3vw, 40px);
+    font-weight: 400;
+    line-height: 1.1;
+}
+
+.bt-featured-description {
+    margin: 0 0 12px;
+    color: #730f2c;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.45;
+}
+
+.bt-featured-story {
+    margin: 0 0 10px;
+    color: #786b63;
+    font-size: 0.875rem;
+    line-height: 1.8;
+}
+
+/* Highlights */
+
+.bt-featured-highlights {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.bt-featured-highlights > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background-color: #F8F0E4;
+    min-height: 32px;
+    padding: 5px 8px;
+
+    border: 1px solid #ddc8aa;
+    color: #5b302c;
+    font-size: 0.8125rem;
+    text-align: center;
+}
+
+.bt-featured-highlight-icon {
+    color: var(--color-primary, #730f2c);
+    font-size: 0.875rem;
+}
+
+/* Actions */
+
+.bt-featured-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.bt-featured-price {
+    margin-right: 5px;
+    font-size: 20px;
+}
+
+.bt-featured-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 35px;
+    padding: 0 14px;
+    border: 1px solid var(--color-primary, #730f2c);
+    border-radius: 10px 3px;
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: all .25s ease;
+}
+
+.bt-featured-button.primary {
+    background: var(--color-primary, #730f2c);
+    color: #fff;
+}
+
+.bt-featured-button.primary:hover {
+    background: #4f091d;
+}
+
+.bt-featured-button.outline {
+    background: transparent;
+    color: var(--color-text, #2a080d);
+}
+
+.bt-featured-button.outline:hover {
+    background: var(--color-primary, #730f2c);
+    color: white;
+}
+
+.bt-featured-feedback {
+    margin: 10px 0 0;
+    color: #4d6c43;
+    font-size: 10px;
+}
+
+/* Tablet */
+
+@media (max-width: 850px) {
+    .bt-featured-container {
+        gap: 30px;
+    }
+
+    .bt-featured-highlights {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+    .bt-featured-section {
+        padding: 5px 0;
+    }
+    .bt-featured-eyebrow{
+        margin: 0 0 5px;
+    }
+    .bt-featured-story {
+
+    }
+    .bt-featured-container {
+        width: calc(100% - 30px);
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .bt-featured-image {
+        max-width: 100%;
+        aspect-ratio: 1.05 / 1;
+    }
+
+    .bt-featured-content {
+        max-width: 100%;
+    }
+
+    .bt-featured-content h2 {
+        font-size: 34px;
+    }
+
+    .bt-featured-description {
+        font-size: 0.875rem;
+    }
+
+    .bt-featured-highlights {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bt-featured-image img,
+    .bt-featured-button {
+        transition: none;
+    }
+}

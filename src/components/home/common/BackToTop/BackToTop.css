@@ -1,0 +1,54 @@
+.bt-back-to-top {
+  position: fixed;
+  bottom: 20;
+  left: 0;
+  width: 100%;
+  height: 28px;
+  z-index: 999;
+  pointer-events: none;
+}
+
+.bt-back-to-top-button {
+  position: absolute;
+  right: 7%;
+  bottom: 0;
+
+  width: 45px;
+  height: 45px;
+
+  border: none;
+  border-radius:0 15px;
+  background: var(--velvet), linear-gradient(90deg, #080102, #150206);
+  color: var(--color-accent, #ffff);
+
+  font-size: 25px;
+  font-weight: 600;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+  pointer-events: auto;
+
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+
+.bt-back-to-top-button:hover {
+  border-radius: 15px 0;
+  transform: translateY(-4px);
+  background: var(--color-primary, #e6ad51);
+  color: var(--color-accent, #ffff); transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt-back-to-top-button {
+    transition: none;
+  }
+}

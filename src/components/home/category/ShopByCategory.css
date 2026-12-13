@@ -1,0 +1,350 @@
+
+/* =========================================
+   BUD & THINGS - SHOP BY CATEGORY
+========================================= */
+
+.bt-category-section {
+    width: 100%;
+    padding: 30px 0 42px;
+
+    background: var(--color-background, #f7efe2);
+    color: var(--color-text, #2a080d);
+}
+
+.bt-category-container {
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.bt-category-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 15px;
+}
+
+.bt-category-heading h2 {
+    margin: 0;
+
+    color: #200b0e;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 35px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+}
+
+.bt-category-heading p {
+    margin: 8px 0 0;
+
+    color: #59434a;
+    font-family: var(--font-body, Arial, sans-serif);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.bt-category-view-all {
+    flex: 0 0 auto;
+    margin-top: 8px;
+
+    color: #2a080d;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    transition: color 180ms ease;
+}
+
+.bt-category-view-all:hover {
+    color: #8f1834;
+}
+
+/* =========================================
+   CATEGORY CAROUSEL WRAPPER
+========================================= */
+
+.bt-category-carousel {
+    position: relative;
+    width: 100%;
+}
+
+/* =========================================
+   HORIZONTAL SCROLL AREA
+========================================= */
+.bt-category-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    container-type: inline-size;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+
+    cursor: grab;
+    touch-action: pan-y;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+.bt-category-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.bt-category-scroll.is-dragging {
+    cursor: grabbing;
+    scroll-behavior: auto;
+    user-select: none;
+}
+
+.bt-category-scroll.is-dragging * {
+    user-select: none;
+}
+
+/* =========================================
+   CATEGORY TRACK
+========================================= */
+.bt-category-track {
+    display: grid;
+    grid-auto-flow: column;
+
+    /* Exactly four cards on desktop */
+    grid-auto-columns: calc((100cqw - 30px) / 4);
+
+    gap: 10px;
+
+    width: max-content;
+    min-width: 100%;
+
+    padding-bottom: 4px;
+}
+
+/* =========================================
+   CATEGORY CARD
+========================================= */
+
+.bt-category-card {
+    display: block;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+    -webkit-user-drag: none;
+}
+
+/* =========================================
+   CATEGORY IMAGE
+========================================= */
+
+.bt-category-image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 0.95;
+    overflow: hidden;
+    border-radius: 50% 50% 3px 3px;
+    background: #ead8bd;
+}
+
+.bt-category-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    pointer-events: none;
+    user-select: none;
+
+    transition: transform 450ms ease;
+}
+
+.bt-category-card:hover .bt-category-image {
+    transform: scale(1.045);
+}
+
+/* =========================================
+   CATEGORY IMAGE FALLBACK
+========================================= */
+
+.bt-category-image-fallback {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(214, 163, 74, 0.2),
+            transparent 55%
+        ),
+        #ead8bd;
+
+    color: #730f2c;
+
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 19px;
+    font-style: italic;
+}
+
+/* =========================================
+   CATEGORY INFORMATION
+========================================= */
+
+.bt-category-info {
+    padding-top: 7px;
+}
+
+.bt-category-info h3 {
+    margin: 0;
+
+    color: #200b0e;
+
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.bt-category-info span {
+    display: inline-block;
+    margin-top: 3px;
+
+    color: #730f2c;
+
+    font-family: var(--font-body, Arial, sans-serif);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+
+/* =========================================
+   LEFT AND RIGHT NAVIGATION ARROWS
+========================================= */
+
+.bt-category-arrow {
+    position: absolute;
+    z-index: 5;
+    top: 38%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+    padding: 0;
+
+    border: 1px solid rgba(42, 8, 13, 0.15);
+    border-radius: 50%;
+
+    background: #fffdf9;
+    color: #2a080d;
+
+    box-shadow: 0 3px 12px rgba(42, 8, 13, 0.14);
+
+    cursor: pointer;
+
+    transition:
+        background 180ms ease,
+        color 180ms ease,
+        transform 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.bt-category-arrow svg {
+    display: block;
+
+    width: 19px;
+    height: 19px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.bt-category-arrow:hover {
+    background: #8f1834;
+    color: #fffdf9;
+
+    transform: scale(1.06);
+
+    box-shadow: 0 4px 14px rgba(42, 8, 13, 0.2);
+}
+
+.bt-category-arrow:active {
+    transform: scale(0.96);
+}
+
+.bt-category-arrow:focus-visible {
+    outline: 2px solid #d6a34a;
+    outline-offset: 3px;
+}
+
+.bt-category-arrow-left {
+    left: -19px;
+}
+
+.bt-category-arrow-right {
+    right: -19px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+/* TABLET */
+@media (max-width: 900px) {
+    .bt-category-track {
+        grid-auto-columns: calc((100cqw - 20px) / 3);
+        gap: 10px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .bt-category-track {
+        grid-auto-columns: 72cqw;
+        gap: 12px;
+    }.bt-category-heading {
+        display: inline;
+        
+    }
+    .bt-category-section {
+    width: 100%;
+    padding: 15px 0 15px;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 360px) {
+    .bt-category-track {
+        grid-auto-columns: 82cqw;
+    }
+}
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .bt-category-scroll {
+        scroll-behavior: auto;
+    }
+
+    .bt-category-image,
+    .bt-category-arrow,
+    .bt-category-view-all {
+        transition: none;
+    }
+}

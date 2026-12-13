@@ -1,0 +1,354 @@
+
+/* =========================================
+   BUD & THINGS - DISCOVERY QUIZ
+========================================= */
+
+.bt-discovery-section {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 213px;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 50%,
+            rgba(139, 31, 59, 0.55),
+            transparent 45%
+        ),
+        linear-gradient(
+            110deg,
+            #650d26 0%,
+            #800f30 48%,
+            #650d26 100%
+        );
+
+    color: #fff8ef;
+}
+
+/* =========================================
+   BACKGROUND DECORATION
+========================================= */
+
+.bt-discovery-background-decoration {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,.85) 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(255,255,255,.5) 1px, transparent 1.5px);
+
+    background-size: 180px 120px, 270px 180px;
+    background-position: 30px 20px, 100px 70px;
+    opacity: .45;
+}
+
+.bt-discovery-star {
+    position: absolute;
+    color: #fff4df;
+    opacity: .8;
+    animation: bt-discovery-twinkle 3s ease-in-out infinite alternate;
+}
+
+.star-one {
+    top: 12%;
+    left: 18%;
+    font-size: 0.8125rem;
+}
+
+.star-two {
+    top: 30%;
+    left: 38%;
+    font-size: 18px;
+    animation-delay: .7s;
+}
+
+.star-three {
+    bottom: 10%;
+    left: 9%;
+    font-size: 24px;
+    animation-delay: 1.2s;
+}
+
+.star-four {
+    top: 18%;
+    right: 28%;
+    font-size: 12px;
+    animation-delay: .4s;
+}
+
+.star-five {
+    bottom: 20%;
+    right: 16%;
+    font-size: 1.375rem;
+    animation-delay: 1.5s;
+}
+
+.star-six {
+    top: 45%;
+    right: 6%;
+    font-size: 15px;
+    animation-delay: 2s;
+}
+
+@keyframes bt-discovery-twinkle {
+    from {
+        opacity: .25;
+        transform: scale(.8);
+    }
+
+    to {
+        opacity: .9;
+        transform: scale(1.15);
+    }
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.bt-discovery-inner {
+    width: min(1100px, calc(100% - 48px));
+    min-height: 213px;
+    margin: 0 auto;
+    padding: 15px 0;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+/* =========================================
+   LEFT HEADING
+========================================= */
+
+.bt-discovery-heading {
+    max-width: 510px;
+}
+
+.bt-discovery-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 12px;
+
+    color: #fff4dc;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+}
+
+.bt-discovery-eyebrow-icon {
+    color: #e2b75e;
+    font-size: 0.6875rem;
+}
+
+.bt-discovery-step {
+    color: rgba(255, 244, 220, .85);
+}
+
+.bt-discovery-heading h2 {
+    max-width: 510px;
+    margin: 0;
+
+    color: #fff8ef;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(26px, 2.1vw, 36px);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -.7px;
+}
+
+/* =========================================
+   OPTIONS
+========================================= */
+
+.bt-discovery-options {
+    display: flex;
+    align-items: center;
+    align-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.bt-discovery-option {
+    min-height: 54px;
+    padding: 0 20px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    border: 1px solid rgba(255, 247, 232, .9);
+    border-radius: 0;
+
+    background: rgba(255, 255, 255, .015);
+    color: #fff8ef;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        background-color .3s ease,
+        border-color .3s ease,
+        color .3s ease,
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+.bt-discovery-option:hover {
+    background: rgba(255, 255, 255, .1);
+    border-color: #e4bd72;
+    transform: translateY(-2px);
+}
+
+.bt-discovery-option.selected {
+    background: rgba(232, 190, 112, .17);
+    border-color: #e4bd72;
+    color: #ffe1a5;
+    box-shadow: inset 0 0 0 1px rgba(228, 189, 114, .25);
+}
+
+.bt-discovery-option-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 19px;
+    height: 19px;
+    flex: 0 0 auto;
+
+    color: #fff5df;
+    font-size: 21px;
+    line-height: 1;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+    .bt-discovery-inner {
+        gap: 30px;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .bt-discovery-heading h2 {
+        font-size: 29px;
+    }
+
+    .bt-discovery-option {
+        min-height: 48px;
+        padding: 0 14px;
+        font-size: 0.8125rem;
+        gap: 9px;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 680px) {
+    .bt-discovery-section {
+        min-height: auto;
+    }
+
+    .bt-discovery-inner {
+        width: calc(100% - 36px);
+        min-height: auto;
+        padding: 35px 0;
+
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .bt-discovery-heading {
+        max-width: 100%;
+    }
+
+    .bt-discovery-eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.4px;
+        margin-bottom: 12px;
+    }
+
+    .bt-discovery-heading h2 {
+        max-width: 100%;
+        font-size: 29px;
+        line-height: 1.15;
+    }
+
+    .bt-discovery-options {
+        gap: 9px;
+    }
+
+    .bt-discovery-option {
+        min-height: 46px;
+        padding: 0 12px;
+        font-size: 12px;
+        white-space: normal;
+    }
+
+    .bt-discovery-option-icon {
+        font-size: 18px;
+    }
+    .bt-discovery-option {
+        
+    }
+    .bt-discovery-inner {
+        padding: 15px 0;
+        gap: 15px;
+    }
+    .bt-discovery-heading h2 { 
+        font-size: 21px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+    .bt-discovery-heading h2 {
+        font-size: 25px;
+    }
+
+    .bt-discovery-options {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .bt-discovery-option {
+        justify-content: flex-start;
+        width: 100%;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .bt-discovery-star {
+        animation: none;
+    }
+
+    .bt-discovery-option {
+        transition: none;
+    }
+}
